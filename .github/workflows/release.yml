@@ -16,9 +16,6 @@ jobs:
           - os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
             artifact: trics-linux-x64.tar.gz
-          - os: ubuntu-24.04-arm
-            target: aarch64-unknown-linux-gnu
-            artifact: trics-linux-arm64.tar.gz
           - os: windows-latest
             target: x86_64-pc-windows-msvc
             artifact: trics-windows-x64.zip
@@ -36,7 +33,7 @@ jobs:
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
       - name: Build
-        run: cargo build --release -p trics-cli --target ${{ matrix.target }}
+        run: cargo build --release --locked -p trics-cli --target ${{ matrix.target }}
       - name: Package
         shell: bash
         run: |
@@ -55,8 +52,30 @@ jobs:
         with:
           name: ${{ matrix.artifact }}
           path: ${{ matrix.artifact }}
+  linux-arm64:
+    name: build (aarch64-unknown-linux-gnu, cross)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install cross
+        run: cargo install cross --locked
+      - name: Build
+        run: cross build --release --locked -p trics-cli --target aarch64-unknown-linux-gnu
+      - name: Package
+        run: |
+          mkdir -p dist
+          cp target/aarch64-unknown-linux-gnu/release/trics dist/
+          cp README.md LICENSE dist/
+          (cd dist && tar -czf ../trics-linux-arm64.tar.gz trics README.md LICENSE)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trics-linux-arm64.tar.gz
+          path: trics-linux-arm64.tar.gz
+
   publish:
-    needs: build
+    needs: [build, linux-arm64]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
