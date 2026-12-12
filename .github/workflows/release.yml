@@ -19,7 +19,7 @@ jobs:
           - os: windows-latest
             target: x86_64-pc-windows-msvc
             artifact: trics-windows-x64.zip
-          - os: macos-13
+          - os: macos-latest
             target: x86_64-apple-darwin
             artifact: trics-macos-x64.tar.gz
           - os: macos-latest

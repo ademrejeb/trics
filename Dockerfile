@@ -7,7 +7,7 @@ COPY crates ./crates
 RUN cargo build --release --locked -p trics-cli
 
 FROM debian:bookworm-slim AS runtime
-ARG VERSION=0.1.0
+ARG VERSION=0.1.1
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title="TRICS" \
       org.opencontainers.image.description="Unified engineering intelligence: Atlas, Lens, Guard" \

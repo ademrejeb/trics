@@ -26,7 +26,7 @@ Node, database server, daemon or account is required: SQLite is bundled.
 .\scripts\install.ps1 -InstallDependencies -AddToPath
 
 # Prebuilt release instead of a local build
-.\scripts\install.ps1 -FromRelease -Version 0.1.0 -AddToPath
+.\scripts\install.ps1 -FromRelease -Version 0.1.1 -AddToPath
 
 # Check dependencies only; no changes
 .\scripts\install-deps.ps1 -DryRun
@@ -57,13 +57,13 @@ trics doctor
 ./scripts/install.sh --install-deps --with-docker
 
 # Prebuilt release
-./scripts/install.sh --from-release --version 0.1.0
+./scripts/install.sh --from-release --version 0.1.1
 ```
 
 For a system-wide install:
 
 ```bash
-sudo TRICS_INSTALL_DIR=/usr/local/bin ./scripts/install.sh --from-release --version 0.1.0
+sudo TRICS_INSTALL_DIR=/usr/local/bin ./scripts/install.sh --from-release --version 0.1.1
 ```
 
 The dependency script supports `apt-get`, `dnf`, `yum`, `pacman`, `zypper` and

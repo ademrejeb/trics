@@ -2,6 +2,13 @@
 
 All notable changes are documented here. The format follows Keep a Changelog.
 
+## [0.1.1] - 2026-12-12
+
+### Fixed
+
+- Release packaging builds both macOS architectures on current runners and publishes checksummed archives.
+- Cross-platform installers and integration guides.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added

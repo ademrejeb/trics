@@ -16,7 +16,7 @@ Agents can discover a curated read-only tool surface with `trics capabilities`; 
 
 ## Status
 
-Version `0.1.0` — a working, tested local tool. See [Known limitations](#known-limitations) for exactly what is heuristic or unavailable offline. It is not a substitute for a complete SAST/DAST programme.
+Version `0.1.1` — a working, tested local tool. See [Known limitations](#known-limitations) for exactly what is heuristic or unavailable offline. It is not a substitute for a complete SAST/DAST programme.
 
 ## Quick start (under two minutes)
 
@@ -132,7 +132,7 @@ Windows PowerShell:
 
 ```powershell
 .\scripts\install.ps1 -InstallDependencies   # source build + dependency bootstrap
-.\scripts\install.ps1 -FromRelease -Version 0.1.0 -AddToPath
+.\scripts\install.ps1 -FromRelease -Version 0.1.1 -AddToPath
 ```
 
 Linux/macOS:
@@ -140,7 +140,7 @@ Linux/macOS:
 ```bash
 ./scripts/install-deps.sh --with-git   # apt/dnf/pacman/zypper/apk or Xcode CLT
 ./scripts/install.sh                   # builds into ~/.local/bin
-./scripts/install.sh --from-release --version 0.1.0
+./scripts/install.sh --from-release --version 0.1.1
 ```
 
 Docker/Nix/offline/agent integration is documented in the installation guide.
