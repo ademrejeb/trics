@@ -1,0 +1,16 @@
+# Loaded automatically from <project>/rules/architecture/*.toml in addition to
+# [[atlas.architecture.rules]] in .trics.toml.
+[[rules]]
+name = "Domain isolation"
+description = "Domain code must not import infrastructure implementations"
+source = "backend/src/domain/**"
+forbidden = ["backend/src/infrastructure/**"]
+severity = "high"
+reason = "Domain modules should depend on contracts, not infrastructure."
+
+[[rules]]
+name = "No UI-to-database imports"
+description = "Frontend components must not import backend database code"
+source = "frontend/**"
+forbidden = ["backend/src/db/**", "backend/src/database/**"]
+severity = "medium"

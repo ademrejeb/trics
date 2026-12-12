@@ -1,0 +1,17 @@
+[package]
+name = "trics-integrations"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "TRICS Git, hooks and editor integration helpers"
+
+[dependencies]
+trics-core = { path = "../trics-core" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

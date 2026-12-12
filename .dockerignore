@@ -1,0 +1,10 @@
+target
+.git
+.github
+extensions/vscode/node_modules
+extensions/vscode/*.vsix
+report.md
+report.html
+*.db
+*.db-*
+.tmp

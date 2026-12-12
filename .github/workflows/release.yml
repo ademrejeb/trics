@@ -1,0 +1,80 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            artifact: trics-linux-x64.tar.gz
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            artifact: trics-linux-arm64.tar.gz
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            artifact: trics-windows-x64.zip
+          - os: macos-13
+            target: x86_64-apple-darwin
+            artifact: trics-macos-x64.tar.gz
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            artifact: trics-macos-arm64.tar.gz
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release -p trics-cli --target ${{ matrix.target }}
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            cp "target/${{ matrix.target }}/release/trics.exe" dist/trics.exe
+            cp README.md LICENSE dist/
+            powershell.exe -NoProfile -Command "Compress-Archive -Path 'dist/*' -DestinationPath '${{ matrix.artifact }}' -Force"
+          else
+            cp "target/${{ matrix.target }}/release/trics" dist/
+            cp README.md LICENSE dist/
+            (cd dist && tar -czf "../${{ matrix.artifact }}" trics README.md LICENSE)
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.artifact }}
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        run: |
+          cd dist
+          sha256sum * > SHA256SUMS
+      - name: Extension package
+        run: |
+          cd extensions/vscode
+          npx --yes @vscode/vsce package
+      - name: Publish artifacts
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*
+            extensions/vscode/*.vsix

@@ -1,0 +1,22 @@
+[package]
+name = "trics-tui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+trics-core = { path = "../trics-core" }
+trics-engine = { path = "../trics-engine" }
+trics-integrations = { path = "../trics-integrations" }
+trics-storage = { path = "../trics-storage" }
+trics-lens = { path = "../trics-lens" }
+tokio.workspace = true
+ratatui.workspace = true
+crossterm.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+trics-storage = { path = "../trics-storage" }

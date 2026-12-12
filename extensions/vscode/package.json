@@ -1,0 +1,48 @@
+{
+  "name": "trics-vscode",
+  "displayName": "TRICS Engineering Intelligence",
+  "description": "Codebase intelligence, Docker Lens summaries and security findings from the local TRICS CLI.",
+  "version": "0.1.0",
+  "publisher": "trics",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Linters", "Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "trics.analyze", "title": "TRICS: Analyze Project" },
+      { "command": "trics.refreshDiagnostics", "title": "TRICS: Refresh Security Diagnostics" },
+      { "command": "trics.changeImpact", "title": "TRICS: Show Change Impact for Current File" },
+      { "command": "trics.openDashboard", "title": "TRICS: Open Terminal Dashboard" },
+      { "command": "trics.doctor", "title": "TRICS: Run Doctor" },
+      { "command": "trics.showFindings", "title": "TRICS: Show Findings Output" }
+    ],
+    "configuration": {
+      "title": "TRICS",
+      "properties": {
+        "trics.binaryPath": {
+          "type": "string",
+          "default": "trics",
+          "description": "Path to the trics executable. Defaults to resolving `trics` on PATH."
+        },
+        "trics.analyzeOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Refresh security diagnostics after saving a supported file. Analysis is change-focused and local."
+        },
+        "trics.extraArgs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Extra arguments inserted before the TRICS subcommand (for example --offline)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "node --check extension.js"
+  }
+}

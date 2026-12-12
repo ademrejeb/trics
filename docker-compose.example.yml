@@ -1,0 +1,23 @@
+# Optional containerized TRICS. Copy to docker-compose.yml if useful.
+# The project is mounted read-only. Docker socket is OPTIONAL and grants host
+# control; uncomment only when you need Lens runtime inspection.
+services:
+  trics:
+    build: .
+    image: trics:local
+    user: "10001:10001"
+    working_dir: /workspace
+    volumes:
+      - .:/workspace:ro
+      - trics-data:/home/trics/.local/share
+      - trics-config:/home/trics/.config
+      - trics-cache:/home/trics/.cache
+      # - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      TRICS_HOME: /home/trics/.local/share/trics
+      # DOCKER_HOST: unix:///var/run/docker.sock
+    command: ["status"]
+volumes:
+  trics-data:
+  trics-config:
+  trics-cache:

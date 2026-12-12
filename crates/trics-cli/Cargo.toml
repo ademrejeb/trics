@@ -1,0 +1,37 @@
+[package]
+name = "trics-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "trics"
+path = "src/main.rs"
+
+[dependencies]
+trics-core = { path = "../trics-core" }
+trics-storage = { path = "../trics-storage" }
+trics-atlas = { path = "../trics-atlas" }
+trics-lens = { path = "../trics-lens" }
+trics-guard = { path = "../trics-guard" }
+trics-engine = { path = "../trics-engine" }
+trics-integrations = { path = "../trics-integrations" }
+trics-tui = { path = "../trics-tui" }
+clap.workspace = true
+clap_complete.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+toml.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+dialoguer.workspace = true
+notify.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,38 @@
+[package]
+name = "trics-atlas"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "TRICS Atlas codebase intelligence engine"
+
+[dependencies]
+trics-core = { path = "../trics-core" }
+tree-sitter.workspace = true
+tree-sitter-rust.workspace = true
+tree-sitter-python.workspace = true
+tree-sitter-javascript.workspace = true
+tree-sitter-typescript.workspace = true
+tree-sitter-java.workspace = true
+tree-sitter-go.workspace = true
+tree-sitter-c.workspace = true
+tree-sitter-cpp.workspace = true
+tree-sitter-c-sharp.workspace = true
+tree-sitter-php.workspace = true
+tree-sitter-html.workspace = true
+tree-sitter-css.workspace = true
+ignore.workspace = true
+globset.workspace = true
+petgraph.workspace = true
+rayon.workspace = true
+sha2.workspace = true
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

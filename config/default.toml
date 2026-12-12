@@ -1,0 +1,60 @@
+# TRICS reference configuration. Copy to your platform config path
+# (or set TRICS_CONFIG) and keep only the sections you want to override.
+# A project `.trics.toml` is deep-merged over global values.
+
+[project]
+# name = "my-project"
+# description = ""
+
+[general]
+default_format = "human"
+color = true
+log_level = "warn"
+
+[atlas]
+enabled = true
+exclude = ["target/**", "node_modules/**", "dist/**", "build/**", ".next/**"]
+max_file_size_bytes = 2097152
+follow_symlinks = false
+
+[atlas.architecture]
+enabled = false
+# [[atlas.architecture.rules]]
+# name = "Domain isolation"
+# source = "domain/**"
+# forbidden = ["infrastructure/**"]
+# severity = "high"
+
+[lens]
+enabled = true
+# docker_context = "default"
+metrics_interval_seconds = 3
+include_stopped = true
+retention_samples = 500
+cpu_high_percent = 85.0
+memory_high_percent = 85.0
+restart_threshold = 3
+
+[guard]
+enabled = true
+scan_secrets = true
+scan_dependencies = true
+scan_code = true
+scan_docker = true
+scan_iac = true
+scan_history = false
+exclude = []
+fail_on = "high"
+
+[guard.osv]
+enabled = true
+offline = false
+cache_ttl_hours = 24
+endpoint = "https://api.osv.dev/v1/querybatch"
+timeout_seconds = 15
+
+[analysis]
+correlate_engines = true
+scan_on_git_change = false
+watch_debounce_ms = 750
+changed_only_by_default = false

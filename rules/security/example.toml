@@ -1,0 +1,13 @@
+# Copy a [[guard.rules]] block into the [guard] section of your .trics.toml
+# (or global config). Rule files are data and are never executed.
+[[guard.rules]]
+id = "TEAM001"
+name = "Internal token"
+severity = "critical"
+confidence = "high"
+pattern = 'INTERNAL_TOKEN\s*=\s*["\x27][^"\x27]+'
+file_patterns = ["**/*.py", "**/*.ts", "**/*.rs"]
+exclude = ["tests/**", "fixtures/**"]
+message = "Potential hardcoded internal token."
+remediation = "Load the token from the environment or a secret manager."
+enabled = true

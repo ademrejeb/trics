@@ -1,0 +1,10 @@
+# Docker policy examples are enforced by built-in Guard rules today. Custom
+# Compose/Docker policy can be added as regex guard rules with file patterns.
+[[guard.rules]]
+id = "TEAM-DOCKER-001"
+name = "Disallowed base image"
+severity = "high"
+pattern = 'FROM\s+ubuntu:latest'
+file_patterns = ["**/Dockerfile", "**/*.dockerfile"]
+message = "Ubuntu latest is not reproducible."
+remediation = "Pin a specific image digest or version."

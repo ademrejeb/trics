@@ -1,0 +1,77 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/trics-core",
+    "crates/trics-storage",
+    "crates/trics-atlas",
+    "crates/trics-lens",
+    "crates/trics-guard",
+    "crates/trics-engine",
+    "crates/trics-integrations",
+    "crates/trics-cli",
+    "crates/trics-tui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/ademrejeb/trics"
+homepage = "https://github.com/ademrejeb/trics"
+authors = ["TRICS contributors"]
+
+[workspace.dependencies]
+anyhow = "1.0"
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.9"
+serde_yaml_ng = "0.10"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.0", features = ["v4", "serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap = { version = "4.6", features = ["derive", "env", "wrap_help"] }
+clap_complete = "4.6"
+rusqlite = { version = "0.44", features = ["bundled", "backup"] }
+ratatui = "0.30"
+crossterm = "0.29"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "time", "signal"] }
+bollard = "0.19"
+futures-util = "0.3"
+tree-sitter = "0.25"
+tree-sitter-rust = "0.24"
+tree-sitter-python = "0.25"
+tree-sitter-javascript = "0.25"
+tree-sitter-typescript = "0.23"
+tree-sitter-java = "0.23"
+tree-sitter-go = "0.25"
+tree-sitter-c = "0.24"
+tree-sitter-cpp = "0.23"
+tree-sitter-c-sharp = "0.24"
+tree-sitter-php = "0.25"
+tree-sitter-html = "0.23"
+tree-sitter-css = "0.25"
+petgraph = "0.7"
+ignore = "0.4"
+globset = "0.4"
+regex = "1.11"
+sha2 = "0.10"
+hex = "0.4"
+rayon = "1.10"
+notify = "8.0"
+ureq = { version = "2.12", features = ["json"] }
+base64 = "0.22"
+directories = "5.0"
+tempfile = "3.14"
+dialoguer = "0.12"
+arboard = "3.7"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.dev]
+debug = 1

@@ -1,0 +1,24 @@
+[package]
+name = "trics-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "TRICS unified analysis orchestration and reporting"
+
+[dependencies]
+trics-core = { path = "../trics-core" }
+trics-atlas = { path = "../trics-atlas" }
+trics-lens = { path = "../trics-lens" }
+trics-guard = { path = "../trics-guard" }
+trics-integrations = { path = "../trics-integrations" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+trics-storage = { path = "../trics-storage" }

@@ -1,0 +1,13 @@
+/target
+/trics.db
+/trics.db-*
+/*.db
+/*.db-*
+/.tmp
+/report.md
+/report.html
+extensions/vscode/node_modules
+extensions/vscode/*.vsix
+/dist
+/result
+/.direnv

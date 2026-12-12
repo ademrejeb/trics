@@ -69,6 +69,12 @@ impl TricsError {
     }
 }
 
+impl From<rusqlite::Error> for TricsError {
+    fn from(error: rusqlite::Error) -> Self {
+        Self::Storage(error.to_string())
+    }
+}
+
 impl From<serde_json::Error> for TricsError {
     fn from(error: serde_json::Error) -> Self {
         Self::Serialization(error.to_string())
