@@ -3159,7 +3159,7 @@ dependencies = [
 
 [[package]]
 name = "trics-atlas"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "globset",
@@ -3192,7 +3192,7 @@ dependencies = [
 
 [[package]]
 name = "trics-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -3221,7 +3221,7 @@ dependencies = [
 
 [[package]]
 name = "trics-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "directories",
@@ -3240,7 +3240,7 @@ dependencies = [
 
 [[package]]
 name = "trics-engine"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "serde",
@@ -3258,7 +3258,7 @@ dependencies = [
 
 [[package]]
 name = "trics-guard"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -3281,7 +3281,7 @@ dependencies = [
 
 [[package]]
 name = "trics-integrations"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "serde",
@@ -3293,7 +3293,7 @@ dependencies = [
 
 [[package]]
 name = "trics-lens"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bollard",
  "chrono",
@@ -3312,7 +3312,7 @@ dependencies = [
 
 [[package]]
 name = "trics-storage"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "rusqlite",
@@ -3326,7 +3326,7 @@ dependencies = [
 
 [[package]]
 name = "trics-tui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "crossterm",
