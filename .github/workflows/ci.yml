@@ -32,3 +32,12 @@ jobs:
         if: runner.os != 'Linux'
         shell: bash
         run: node --check extensions/vscode/extension.js
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build container
+        run: docker build -t trics:ci .
+      - name: Smoke container
+        run: docker run --rm trics:ci --version
