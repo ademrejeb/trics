@@ -464,8 +464,123 @@ fn capability_manifest_is_agent_safe_and_machine_readable() {
     assert!(commands
         .iter()
         .any(|command| command["name"] == "atlas.search"));
+    let brief = commands
+        .iter()
+        .find(|command| command["name"] == "brief")
+        .expect("brief must be in the capability manifest");
+    assert_eq!(brief["read_only"], true);
+    assert_eq!(
+        brief["argv"],
+        serde_json::json!(["--format", "json", "brief", "{{task}}"])
+    );
+    let props = &brief["input_schema"]["properties"];
+    assert_eq!(
+        brief["input_schema"]["required"],
+        serde_json::json!(["task"])
+    );
+    assert_eq!(props["budget"]["default"], 1600);
+    assert_eq!(props["files"]["default"], 8);
     assert!(commands.iter().all(|command| command["read_only"] == true));
     assert!(commands
         .iter()
         .all(|command| command["argv"].as_array().is_some()));
+}
+
+#[test]
+fn brief_without_index_returns_valid_empty_envelope() {
+    let fixture = Fixture::new();
+    fixture.init();
+    let payload = fixture.json(&["--format", "json", "brief", "agent context integration"]);
+    assert_eq!(payload["schema"], "trics.brief/v1");
+    assert_eq!(payload["task"], "agent context integration");
+    assert_eq!(payload["project"]["name"], "cli-fixture");
+    assert_eq!(payload["index"]["indexed"], false);
+    assert_eq!(payload["index"]["files"], 0);
+    assert_eq!(payload["index"]["lastIndexedAt"], serde_json::Value::Null);
+    for key in [
+        "relevant_files",
+        "hotspots",
+        "findings",
+        "architecture",
+        "next_queries",
+    ] {
+        assert!(payload[key].is_array(), "{key} must be an array");
+        assert!(payload[key].as_array().unwrap().is_empty());
+    }
+    assert!(payload["warnings"].is_array());
+    assert!(!payload["warnings"].as_array().unwrap().is_empty());
+    for key in ["changed", "direct", "transitive", "tests", "services"] {
+        assert!(
+            payload["impact"][key].is_array(),
+            "impact.{key} must be an array"
+        );
+    }
+    assert!(payload["summary"]
+        .as_str()
+        .unwrap()
+        .contains("trics atlas index ."));
+    assert!(payload["warnings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|warning| warning.as_str().unwrap().contains("trics atlas index .")));
+    assert!(payload["estimated_tokens"].as_u64().is_some());
+}
+
+#[test]
+fn brief_after_index_returns_relevant_files_and_honors_budget() {
+    let fixture = Fixture::new();
+    fixture.init();
+    fixture.json(&["--format", "json", "atlas", "index", "--full", "."]);
+    let payload = fixture.json(&[
+        "--format",
+        "json",
+        "brief",
+        "auth service run",
+        "--budget",
+        "800",
+    ]);
+    assert_eq!(payload["schema"], "trics.brief/v1");
+    assert_eq!(payload["index"]["indexed"], true);
+    assert!(payload["index"]["files"].as_u64().unwrap() >= 2);
+    let relevant = payload["relevant_files"].as_array().unwrap();
+    assert!(!relevant.is_empty());
+    assert!(relevant
+        .iter()
+        .any(|file| file["path"] == "backend/src/auth/service.ts"));
+    assert!(
+        payload["estimated_tokens"].as_u64().unwrap() <= 800,
+        "estimated_tokens exceeded budget: {}",
+        payload["estimated_tokens"]
+    );
+    assert!(payload["warnings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|warning| warning.as_str().unwrap().contains("not Git-discovered")));
+    for query in payload["next_queries"].as_array().unwrap() {
+        let query = query.as_str().unwrap();
+        assert!(!query.contains("atlas index"), "mutating query: {query}");
+        assert!(!query.contains("atlas rebuild"), "mutating query: {query}");
+    }
+}
+
+#[test]
+fn brief_rejects_empty_task_with_exit_two() {
+    let fixture = Fixture::new();
+    fixture.init();
+    let output = fixture.run(&["--format", "json", "brief", "   "]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("non-empty task"));
+}
+
+#[test]
+fn brief_on_uninitialized_project_fails_cleanly_without_panicking() {
+    let fixture = Fixture::new();
+    let output = fixture.run(&["--format", "json", "brief", "anything"]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(output.stdout.is_empty());
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(stderr.contains("not initialized") || stderr.contains("trics init"));
+    assert!(!stderr.contains("panicked"));
 }

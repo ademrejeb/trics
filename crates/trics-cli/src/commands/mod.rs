@@ -1,6 +1,7 @@
 pub mod admin;
 pub mod analyze;
 pub mod atlas;
+pub mod brief;
 pub mod capabilities;
 pub mod editor;
 pub mod guard;

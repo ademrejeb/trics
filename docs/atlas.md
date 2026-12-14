@@ -129,3 +129,23 @@ trics atlas search "modules depending on user service"
 
 Search is deterministic over names, paths, symbols and graph relationships. It
 is not vector/semantic search and does not call an LLM.
+
+## Briefing
+
+```bash
+trics brief "agent context integration"
+trics brief "auth service refactor" --budget 1200 --files 6 --format json
+```
+
+`brief` is a read-only aggregation over the persisted index: it runs deterministic
+search plus token/path matching, ranks relevant files (symbol hits, path tokens,
+graph centrality), projects impact, highlights connected hotspots, includes
+architecture violations and open Guard findings, and trims the result to an
+approximate token budget (`ceil(serialized_chars / 4)`).
+
+When Git reports changed files, impact is computed from those files. When it does
+not, impact is seeded from the top relevant files and marked in both `warnings`
+and `summary` as an intent-based projection, not a Git-discovered change set. An
+empty index returns a valid `trics.brief/v1` envelope with `index.indexed=false`
+and explains that `trics atlas index .` is required; `brief` never indexes on its
+own.

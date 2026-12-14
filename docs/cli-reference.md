@@ -28,6 +28,20 @@ trics project list|info
 - `status` shows counts, Docker snapshot counts, latest analysis/scans.
 - `config init` refuses to overwrite an existing global config.
 
+## Briefing
+
+```bash
+trics brief TASK [--budget TOKENS] [--files N] [--format json|human]
+trics --format json brief "agent context integration"
+```
+
+- One read-only agent-facing call over the **persisted** index: no indexing, scanning, project execution or network.
+- Returns the `trics.brief/v1` JSON envelope (arrays always present): project/index metadata, one evidence sentence, ranked relevant files with symbols and reasons, impact, hotspots, up to 8 open findings (high/critical first), up to 5 architecture violations, read-only follow-up queries and warnings.
+- `--budget` defaults to 1600 approximate tokens (`ceil(serialized_chars / 4)`); trimming order is architecture, findings, hotspots, relevant files, symbols. `--files` defaults to 8.
+- Impact comes from Git changed files when present; otherwise it is honestly marked as an intent-based projection seeded from the top relevant files.
+- An empty index is not an error: the command exits `0` with `index.indexed=false`, a summary and warning explaining that `trics atlas index .` is required. An empty task exits `2`.
+- `trics capabilities` exposes `brief` with argv `["--format", "json", "brief", "{{task}}"]`, `read_only: true`, plus `budget` and `files` options.
+
 ## Atlas
 
 ```bash
@@ -111,7 +125,8 @@ trics completions powershell|bash|zsh|fish
 
 `trics capabilities` emits a schema-versioned, read-only capability manifest for
 agent tooling (see Factory `docs/CLI_CAPABILITIES.md`); it never exposes
-mutating commands.
+mutating commands. The manifest includes `brief` for one-call task briefings
+alongside the individual Atlas/Guard read-only tools.
 
 JSON is intended for automation. Human output may add explanations and warnings;
 the underlying structured data is stable within the protocol/version contract.

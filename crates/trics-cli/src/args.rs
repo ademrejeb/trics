@@ -56,6 +56,8 @@ pub enum Command {
     Doctor,
     /// Show the current project's intelligence status.
     Status,
+    /// Produce one compact repository briefing for a task (read-only, persisted index).
+    Brief(BriefArgs),
     /// Read or validate configuration.
     Config(ConfigArgs),
     /// Inspect known projects.
@@ -94,6 +96,18 @@ pub struct InitArgs {
     /// Install a pre-commit Guard hook after initialization.
     #[arg(long)]
     pub hook: bool,
+}
+
+#[derive(Debug, Clone, Args)]
+pub struct BriefArgs {
+    /// Task or change intent to brief on.
+    pub task: String,
+    /// Approximate token budget for the serialized brief.
+    #[arg(long, default_value_t = 1600)]
+    pub budget: usize,
+    /// Maximum number of relevant files to include.
+    #[arg(long, default_value_t = 8)]
+    pub files: usize,
 }
 
 #[derive(Debug, Clone, Args)]

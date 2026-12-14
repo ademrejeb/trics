@@ -483,8 +483,8 @@ impl Store for crate::SqliteStore {
         }
         let guard = self.lock()?;
         let mut sql = String::from(
-            "SELECT project_id,path,language,hash,size,modified_at,indexed_at FROM files \
-             WHERE project_id = ?1 AND (",
+            "SELECT project_id,path,language,hash,size,lines,modified_at,indexed_at,parse_errors \
+             FROM files WHERE project_id = ?1 AND (",
         );
         let mut values: Vec<Value> = vec![Value::Text(project_id.to_string())];
         for (index, token) in tokens.iter().enumerate() {

@@ -10,7 +10,7 @@ TRICS answers three questions about a project, locally:
 
 One orchestration layer correlates only evidence-backed facts — for example a modified file that is also a security finding and belongs to a Compose service build context.
 
-Agents can discover a curated read-only tool surface with `trics capabilities`; the JSON manifest can be imported into AI Agent Factory as typed CLI tools plus a usage skill.
+Agents can discover a curated read-only tool surface with `trics capabilities`; the JSON manifest can be imported into AI Agent Factory as typed CLI tools plus a usage skill. For a fast task-oriented start, `trics brief "<task>" --format json` combines persisted Atlas search, impact, hotspots, architecture and open Guard findings into one budgeted JSON envelope.
 
 > TRICS analyzes; it does not execute project code, mutate Docker, rewrite source files or call a cloud AI service. No account, telemetry or daemon is required.
 
@@ -36,6 +36,7 @@ trics
 Useful first commands:
 
 ```bash
+trics brief "agent context integration" --format json   # one compact task briefing
 trics guard secrets .            # fast secret scan
 trics atlas hotspots             # components with the widest blast radius
 trics atlas impact --file src/auth/service.ts
@@ -56,6 +57,7 @@ Everything is stored in a local SQLite database under the platform data director
 - File-level cycles (strongly connected components), hotspots with explanations, architecture boundary rules, dead-code **candidates** with caveats.
 - Change impact from the working tree, staged files, a commit or explicit paths; suggested affected tests when a test edge exists.
 - Deterministic code search: names, paths, callers, dependents, modules.
+- One-call repository briefing (`trics brief`) from persisted index state, trimmed to an explicit token budget with honest Git vs intent-projected impact.
 
 ### Lens — Docker observability
 - Docker Engine API via Bollard, including `DOCKER_HOST` and configured contexts when the Docker CLI can resolve them.
@@ -169,6 +171,10 @@ trics atlas hotspots
 trics atlas architecture --check
 trics atlas dead-code
 trics atlas search "who calls processPayment"
+
+trics brief "agent context integration" --format json
+trics brief "auth service refactor" --budget 1200 --files 6
+trics --format json brief "agent context integration"
 
 trics lens ps --stats
 trics lens watch --interval 3

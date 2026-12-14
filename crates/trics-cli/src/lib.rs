@@ -1,6 +1,7 @@
 //! TRICS CLI library: command dispatch shared by the binary and tests.
 
 pub mod args;
+pub mod brief;
 pub mod commands;
 pub mod context;
 pub mod output;
@@ -28,6 +29,7 @@ pub async fn dispatch(cli: Cli) -> anyhow::Result<i32> {
         Some(Command::Init(args)) => commands::admin::init(&cli, args.hook).map(|_| 0),
         Some(Command::Doctor) => commands::admin::doctor(&cli).await,
         Some(Command::Status) => commands::admin::status(&cli).map(|_| 0),
+        Some(Command::Brief(args)) => commands::brief::brief(&cli, args),
         Some(Command::Config(args)) => commands::admin::config(&cli, args.command),
         Some(Command::Project(args)) => commands::admin::project(&cli, args.command).map(|_| 0),
         Some(Command::Atlas(args)) => commands::atlas::run(&cli, args.command),

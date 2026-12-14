@@ -53,6 +53,11 @@ TRICS exposes a curated read-only capability pack:
 trics capabilities > trics.capabilities.json
 ```
 
+The pack includes `brief` (`trics --format json brief "{{task}}"`), which
+combines persisted Atlas search, impact, hotspots, architecture and open Guard
+findings into one budgeted repository briefing; individual read-only Atlas/Guard
+tools remain available for follow-up queries.
+
 In Factory, open **Tools & MCP → Import a CLI capability pack**, paste the JSON,
 then attach the generated tools to an agent node and the generated
 `trics CLI capabilities` skill to `skill_ids`. The importer only accepts

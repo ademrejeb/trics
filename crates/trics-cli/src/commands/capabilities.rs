@@ -37,6 +37,25 @@ pub fn capabilities(cli: &crate::args::Cli) -> anyhow::Result<i32> {
                 "examples": []
             },
             {
+                "name": "brief",
+                "title": "Repository briefing for a task",
+                "description": "Combine persisted Atlas search, graph impact, hotspots, architecture and open Guard findings into one evidence-bearing briefing for a task intent, trimmed to an approximate token budget. Read-only: never indexes, scans, executes project code or mutates files.",
+                "argv": ["--format", "json", "brief", "{{task}}"],
+                "input_schema": {
+                    "type": "object",
+                    "properties": {
+                        "task": {"type": "string", "description": "Task or change intent to brief on."},
+                        "budget": {"type": "integer", "minimum": 200, "default": 1600, "description": "Approximate token budget."},
+                        "files": {"type": "integer", "minimum": 0, "maximum": 50, "default": 8, "description": "Maximum relevant files."}
+                    },
+                    "required": ["task"],
+                    "additionalProperties": false
+                },
+                "read_only": true,
+                "timeout_seconds": 30,
+                "examples": [{"task": "agent context integration", "budget": 1600, "files": 8}]
+            },
+            {
                 "name": "atlas.search",
                 "title": "Search symbols, files and graph relationships",
                 "description": "Search the Atlas index. Supports plain terms plus questions such as 'who calls name' and 'modules depending on path'.",
