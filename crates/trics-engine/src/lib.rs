@@ -226,7 +226,7 @@ async fn analyze_inner(
     let mut lens_findings = Vec::new();
     let mut anomalies = Vec::new();
     let lens_started = Utc::now();
-    let mut lens_ok = true;
+
     if options.lens && config.lens.enabled {
         let client =
             match trics_lens::LensClient::connect(config.lens.docker_context.as_deref()).await {
@@ -314,6 +314,7 @@ async fn analyze_inner(
     if compose_services.is_empty() {
         compose_services = trics_lens::compose::discover(&root).1;
     }
+    let lens_ok = lens_summary.available;
     let lens_scan = ScanRun {
         id: uuid::Uuid::new_v4().to_string(),
         project_id: project.id.clone(),
@@ -335,7 +336,6 @@ async fn analyze_inner(
         }),
     };
     store.insert_scan(&lens_scan)?;
-    lens_ok = lens_summary.available;
 
     // ---- Guard ---------------------------------------------------------
     let mut guard_findings = Vec::new();
@@ -440,7 +440,9 @@ async fn analyze_inner(
             .collect();
         store.reconcile_findings(&project.id, trics_core::models::Engine::Lens, &seen)?;
     }
-    if guard_ok {
+    // A changed-only Guard scan only sees part of the project; reconciling
+    // against that partial set would falsely close findings in untouched files.
+    if guard_ok && !(options.changed_only && !changed_files.is_empty()) {
         let seen: Vec<String> = findings
             .iter()
             .filter(|finding| finding.engine == trics_core::models::Engine::Guard)
